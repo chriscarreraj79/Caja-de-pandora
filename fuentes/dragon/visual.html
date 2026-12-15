@@ -1,0 +1,37 @@
+  <svg id="svg" viewBox="0 0 400 410" role="img" aria-label="Un dragón sobre su tesoro, rodeado por seis lugares">
+   <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffd66b" stop-opacity=".75"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" style="stop-color:var(--d1)"/><stop offset="1" style="stop-color:var(--d2)"/></linearGradient>
+    <linearGradient id="wing" x1="0" y1="1" x2=".6" y2="0"><stop offset="0" style="stop-color:var(--w2)"/><stop offset="1" style="stop-color:var(--w1)"/></linearGradient>
+   </defs>
+   <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,235,220,.2)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+   <circle id="prog" cx="200" cy="200" r="150" fill="none" stroke="#ff7a45" stroke-width="3" stroke-linecap="round" transform="rotate(-90 200 200)" stroke-dasharray="942.5" stroke-dashoffset="942.5"/>
+   <circle id="tglow" cx="205" cy="285" r="110" fill="url(#glow)" opacity=".15"/>
+   <g id="dr">
+    <ellipse cx="205" cy="306" rx="100" ry="12" fill="rgba(0,0,0,.35)"/>
+    <path d="M228,192 C234,142 258,108 302,94 C294,110 294,122 298,134 C286,130 276,136 274,148 C264,144 254,152 252,164 Z" fill="var(--w2)"/>
+    <path d="M262,250 C300,262 314,300 282,312 C252,322 202,318 170,316 C152,315 142,322 130,316 L120,322 L126,308 C142,304 154,306 172,306 C207,306 250,308 270,300 C290,292 286,268 258,262 Z" fill="url(#skin)"/>
+    <path d="M130,316 L104,308 L116,330 Z" fill="var(--d2)"/>
+    <path d="M240,262 C256,272 264,290 258,304 L236,304 C241,293 237,283 228,276 Z" fill="var(--d2)"/>
+    <path d="M150,262 C140,222 168,192 210,190 C252,188 280,214 278,248 C276,280 248,296 212,296 C180,296 158,288 150,262 Z" fill="url(#skin)"/>
+    <path d="M160,262 C164,284 186,292 212,292 C236,292 252,284 258,272 C240,280 220,282 200,280 C182,278 168,272 160,262 Z" fill="var(--belly)" opacity=".85"/>
+    <path d="M160,232 C164,206 186,194 210,192" fill="none" style="stroke:var(--edge)" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+    <path d="M168,262 C160,278 156,292 160,304 L180,304 C177,293 181,281 188,272 Z" fill="url(#skin)"/>
+    <path d="M158,304 l-4,6 M166,304 l-2,7 M174,304 l0,7" style="stroke:var(--belly)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M210,196 C204,142 224,98 270,74 C262,94 262,108 268,120 C254,118 244,126 244,140 C232,138 222,148 224,162 C214,162 208,174 210,196 Z" fill="url(#wing)"/>
+    <path d="M210,196 L270,74 M210,196 L268,120 M210,196 L244,140 M210,196 L224,162" style="stroke:var(--d1)" stroke-width="2" fill="none" opacity=".8"/>
+    <path d="M160,232 C150,200 146,170 150,146 L176,140 C176,166 182,196 196,214 Z" fill="url(#skin)"/>
+    <path d="M178,160 L192,153 L185,169 Z M184,180 L199,175 L191,190 Z M222,190 L230,175 L237,191 Z M246,196 L258,183 L260,202 Z M264,212 L279,204 L274,222 Z" fill="var(--d2)"/>
+    <path d="M160,112 C168,96 180,86 198,82 C186,94 178,106 172,118 Z M150,108 C152,94 160,84 172,78 C163,90 159,100 159,110 Z" fill="var(--belly)"/>
+    <path d="M176,140 C178,124 166,110 148,108 C132,106 112,112 96,120 C90,124 92,132 100,134 C112,136 124,138 132,144 C140,152 156,156 168,152 C174,150 176,146 176,140 Z" fill="url(#skin)"/>
+    <path d="M101,133 C116,139 128,145 140,148" fill="none" style="stroke:var(--d2)" stroke-width="2"/>
+    <path d="M110,115 C126,109 142,107 158,112" fill="none" style="stroke:var(--edge)" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+    <ellipse cx="140" cy="121" rx="5.5" ry="3.6" fill="var(--eye)"/>
+    <circle cx="104" cy="124" r="1.8" fill="var(--d2)"/>
+   </g>
+   <g id="hoard">
+    <ellipse cx="186" cy="312" rx="10" ry="4" fill="#c89632"/><ellipse cx="214" cy="315" rx="10" ry="4" fill="#e0b040"/><ellipse cx="240" cy="311" rx="9" ry="3.5" fill="#c89632"/><ellipse cx="200" cy="309" rx="9" ry="3.5" fill="#f3c552"/>
+   </g>
+   <g id="stones"></g>
+   <g id="trav" transform="translate(200 200)"><circle r="7" fill="#ffd66b"/><circle r="13" fill="none" stroke="#ffd66b" stroke-opacity=".5" stroke-width="2"/></g>
+  </svg>

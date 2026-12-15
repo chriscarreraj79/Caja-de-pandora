@@ -1,0 +1,13 @@
+.nodo circle{fill:#0d2a2e;stroke:#7fa6a1;stroke-width:2;transition:fill .8s,stroke .8s}
+.nodo text{fill:#b9d0cc;font:600 14px "Nunito Sans",sans-serif;text-anchor:middle;transition:fill .8s}
+.nodo.on circle{fill:#ff8a6b;stroke:#ffd2c4}
+.nodo.on text{fill:#fff}
+.arco{fill:none;stroke:#7fa6a1;stroke-width:2;opacity:.25;transition:opacity .8s,stroke .8s}
+.arco.on{opacity:.9;stroke:#ffb39f}
+.arco.roto{stroke-dasharray:4 8;opacity:.35;stroke:#7fa6a1}
+#nueva{opacity:0;transition:opacity 1.2s}
+#nueva.on{opacity:1}
+#rayos{opacity:0;transition:opacity 1.2s}
+#rayos.on{opacity:.9}
+.fase{fill:#2a5a5f;transition:fill .6s}
+.fase.on{fill:#f2c86b}.fase.done{fill:#ff8a6b}

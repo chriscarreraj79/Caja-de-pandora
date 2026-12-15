@@ -1,0 +1,15 @@
+.where b{color:var(--ink)}
+.stone circle{fill:#24090f;stroke:rgba(255,235,220,.3);stroke-width:2;transition:fill .6s,stroke .6s}
+.stone text{fill:var(--soft);font:600 17px "Nunito Sans",sans-serif;text-anchor:middle}
+.stone .ic{fill:none;stroke:rgba(255,235,220,.45);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stone.done circle{fill:color-mix(in srgb,var(--c) 30%,#24090f);stroke:var(--c)}
+.stone.done .ic,.stone.on .ic{stroke:var(--c)}
+.stone.on circle{fill:color-mix(in srgb,var(--c) 45%,#24090f);stroke:var(--c);stroke-width:3}
+.stone.on text{fill:var(--ink)}
+#prog{transition:stroke-dashoffset 1.2s ease}
+#trav{transition:transform 1.2s ease}
+#dr{transform-box:view-box;transform-origin:200px 250px;transition:transform 1.4s ease}
+.gem{fill:#5b3a22;transition:fill .8s}
+.gem.lit{fill:var(--gc)}
+#tglow{transition:opacity 1.2s}
+svg.gold{--d1:#f3b84a;--d2:#8a3d12;--w1:#e0823a;--w2:#6a2410;--belly:#ffe1a0;--edge:#fff0c0;--eye:#fff7d6}

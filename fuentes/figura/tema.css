@@ -1,0 +1,2 @@
+:root{color-scheme:dark;--bg:#122a20;--panel:#163227;--ink:#f4efe2;--soft:#c6cdb9;--acc:#ffc95c;--accink:#1d1a0e;--acc2:#ffd27a;--line:rgba(240,235,210,.15);--tint:rgba(240,235,210,.07);--tint2:rgba(240,235,210,.15);--user:#6d4a2c;--field:#0e241a;--focus:#ffd27a;--veil:rgba(6,18,12,.84);--helpbg:#3a2424;--helpline:#f6a99a;--orb:radial-gradient(circle at 40% 35%,#fff6d8,#ffc95c 55%,#b0642a);--orbglow:rgba(255,201,92,.45);--mapbg:linear-gradient(#2c4a3a 0,#3d5a3f 38%,#122a20 82%);--fh:Fraunces,Georgia,serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}

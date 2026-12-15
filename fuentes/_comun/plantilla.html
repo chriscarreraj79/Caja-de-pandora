@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITULO}}</title>
+<meta name="claude:search" content="{{BUSQUEDA}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?{{FUENTES}}&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+{{CSS_HERRAMIENTA}}
+{{CSS_BASE}}
+{{CSS_VISUAL}}
+</style>
+</head>
+<body>
+<div class="app">
+ <section class="map" aria-label="Mapa del recorrido">
+  <div class="hd">
+   <h1>{{TITULO}}</h1>
+   <p class="sub">{{LEMA}}</p>
+   <p class="where" id="where"></p>
+  </div>
+{{VISUAL}}
+ </section>
+ <section class="chat" aria-label="Conversación">
+  <div class="bar"><span id="stage"></span><button class="ghost small" id="sndBtn" type="button" aria-pressed="false">Sonido: no</button><button class="ghost small" id="vozBtn" type="button" aria-pressed="false" hidden>Voz: no</button><button class="ghost small" id="pauseBtn" type="button">Pausa</button><button class="ghost small" id="resetBtn" type="button">Reiniciar</button></div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="comp" id="comp">
+   <div class="opts" id="chips" hidden></div>
+   <div id="extra"></div>
+   <form class="row" id="form" hidden>
+    <textarea id="txt" rows="1" placeholder="Escribe aquí…" aria-label="Tu respuesta" disabled></textarea>
+    <button class="send" id="sendBtn" type="submit" disabled>Enviar</button>
+   </form>
+   <p class="fine">Ejercicio de autoexploración que complementa la terapia y no la sustituye.</p>
+  </div>
+ </section>
+</div>
+
+<div class="veil" id="pauseV" role="dialog" aria-modal="true" aria-labelledby="pT">
+ <div class="box">
+  <h2 id="pT">Una pausa</h2>
+  <p>El ejercicio puede esperar. Vuelve al cuerpo y al lugar donde estás:</p>
+  <ol>
+   <li>Nombra 5 cosas que puedes ver.</li>
+   <li>Toca 4 cosas y siente su textura.</li>
+   <li>Escucha 3 sonidos a tu alrededor.</li>
+   <li>Reconoce 2 olores.</li>
+   <li>Nota 1 sabor en tu boca.</li>
+  </ol>
+  <p>Después, inhala en 4 tiempos y exhala lentamente en 6, tres veces.</p>
+  <p class="fine">{{AYUDA_CORTA}}</p>
+  <div class="acts"><button class="send" id="resume" type="button">Volver al ejercicio</button></div>
+ </div>
+</div>
+
+<div class="veil" id="resetV" role="dialog" aria-modal="true" aria-labelledby="rT">
+ <div class="box">
+  <h2 id="rT">¿Empezar de nuevo?</h2>
+  <p>Se borrará esta conversación de este navegador.</p>
+  <div class="acts"><button class="send" id="resetYes" type="button">Sí, empezar de nuevo</button><button class="ghost" id="resetNo" type="button">Cancelar</button></div>
+ </div>
+</div>
+
+<script>
+{{CONFIG}}
+</script>
+<script>
+{{MOTOR}}
+</script>
+</body>
+</html>

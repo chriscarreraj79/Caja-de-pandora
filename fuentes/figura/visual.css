@@ -1,0 +1,7 @@
+#sol{transition:transform 1.6s ease}
+#halo{transition:opacity 1.2s}
+#rayos{transition:opacity 1.2s}
+#luzfig{transition:opacity 1.4s}
+.paso{fill:#2a4636;stroke:#4f6e57;stroke-width:1.5;transition:fill .8s,stroke .8s}
+.paso.done{fill:#e0a64a;stroke:#ffd27a}
+.paso.on{fill:#ffd27a;stroke:#fff3cf}
