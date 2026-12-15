@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Técnica del dragón</title>
+<meta name="claude:search" content="Ejercicio conversacional guiado en español: la persona describe un problema como si fuera un dragón y lo rodea pasando por seis lugares arquetípicos (Inocente, Huérfano, Guerrero, Cuidador, Sabio y Mago), respondiendo preguntas abiertas en un chat. Un mapa ilustrado con un dragón sobre su tesoro muestra el avance y al final se reúne un resumen copiable. Parecido a una visualización guiada o un recorrido del Viaje del Héroe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0e16;--panel:#34121c;--ink:#f6ebe2;--soft:#d7bfb4;--ember:#ff7a45;--gold:#f3c552;--line:rgba(255,235,220,.14);
+--d1:#e2493a;--d2:#6e1420;--w1:#a3263a;--w2:#4a0c18;--belly:#f0a35c;--edge:#ffb08a;--eye:#ffd66b}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow:hidden}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+.app{height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+/* mapa */
+.map{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px max(4vw,16px);background:radial-gradient(circle at 50% 58%,#5a1a24 0,#3a1119 38%,var(--bg) 72%);overflow:hidden}
+.map h1{font-size:clamp(28px,3.6vw,48px);text-align:center}
+.map .sub{margin:6px 0 0;color:var(--gold);font-family:Marcellus,Georgia,serif;font-size:clamp(16px,1.6vw,20px);text-align:center}
+.map svg{width:100%;max-width:520px;max-height:68vh;margin-top:10px;overflow:visible}
+.where{margin:4px 0 0;color:var(--soft);text-align:center;min-height:1.5em}
+.where b{color:var(--ink)}
+.stone circle{fill:#24090f;stroke:rgba(255,235,220,.3);stroke-width:2;transition:fill .6s,stroke .6s}
+.stone text{fill:var(--soft);font:600 17px "Nunito Sans",sans-serif;text-anchor:middle}
+.stone .ic{fill:none;stroke:rgba(255,235,220,.45);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stone.done circle{fill:color-mix(in srgb,var(--c) 30%,#24090f);stroke:var(--c)}
+.stone.done .ic,.stone.on .ic{stroke:var(--c)}
+.stone.on circle{fill:color-mix(in srgb,var(--c) 45%,#24090f);stroke:var(--c);stroke-width:3}
+.stone.on text{fill:var(--ink)}
+#prog{transition:stroke-dashoffset 1.2s ease}
+#trav{transition:transform 1.2s ease}
+#dr{transform-box:view-box;transform-origin:200px 250px;transition:transform 1.4s ease}
+.gem{fill:#5b3a22;transition:fill .8s}
+.gem.lit{fill:var(--gc)}
+#tglow{transition:opacity 1.2s}
+svg.gold{--d1:#f3b84a;--d2:#8a3d12;--w1:#e0823a;--w2:#6a2410;--belly:#ffe1a0;--edge:#fff0c0;--eye:#fff7d6}
+/* chat */
+.chat{display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--line);height:100%;overflow:hidden}
+.bar{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:10px 16px;border-bottom:1px solid var(--line)}
+.bar span{margin-right:auto;color:var(--soft);font-size:14px}
+.ghost{background:rgba(255,235,220,.08);font-weight:600}
+.ghost:hover{background:rgba(255,235,220,.15)}
+.log{flex:1;overflow-y:auto;padding:20px max(3vw,16px) 12px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.msg{max-width:min(36em,88%);padding:12px 16px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.g{background:rgba(255,235,220,.07);border-top-left-radius:6px;align-self:flex-start}
+.u{background:#7a2a2a;border-top-right-radius:6px;align-self:flex-end}
+.note{align-self:center;color:var(--soft);font-size:14px}
+.typing{display:inline-flex;gap:5px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:b 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.card{align-self:stretch;margin:10px 0 2px;padding:16px 18px;border-radius:16px;background:color-mix(in srgb,var(--c) 18%,#2a0e16);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.card h2{font-size:clamp(24px,2.6vw,32px);color:var(--c)}
+.card p{margin:6px 0 0}
+.card small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.breath{align-self:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0}
+.orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffd9a0,var(--ember) 55%,#8a2416);box-shadow:0 0 40px rgba(255,122,69,.45);transform:scale(.55);transition:transform 4s ease-in-out}
+.breath p{margin:0;font-family:Marcellus,Georgia,serif;font-size:22px}
+/* composer */
+.comp{border-top:1px solid var(--line);padding:12px max(3vw,16px) 10px}
+.row{display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;resize:none;min-height:48px;max-height:160px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#24090f;font-size:16px;line-height:1.4}
+textarea:disabled{opacity:.5}
+.send{background:var(--ember);color:#2a0e16}
+.send:disabled{opacity:.4;cursor:default}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:rgba(255,235,220,.1);border:1px solid var(--line);font-weight:600}
+.opt:hover{background:rgba(255,122,69,.25)}
+.scale{display:flex;flex-direction:column;gap:8px}
+.scale label{display:flex;justify-content:space-between;color:var(--soft);font-size:14px}
+.scale output{font-family:Marcellus,Georgia,serif;font-size:32px;color:var(--gold);line-height:1}
+input[type=range]{width:100%;accent-color:var(--ember);height:32px}
+.fine{margin:8px 0 0;color:var(--soft);font-size:13px}
+/* resumen */
+.sum{align-self:stretch;margin-top:8px;padding:20px;border-radius:18px;background:#24090f;border:1px solid rgba(243,197,82,.45)}
+.sum h2{font-size:clamp(28px,3vw,40px);color:var(--gold)}
+.sum dl{margin:14px 0 0;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 14px}
+.sum dt{color:var(--soft);font-size:14px;padding-top:2px}
+.sum dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.sum dd b{color:var(--c,var(--ink))}
+.big{font-family:Marcellus,Georgia,serif;font-size:24px;color:var(--gold)}
+.sum .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+/* paneles */
+.veil{position:fixed;inset:0;background:rgba(20,5,9,.82);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.veil.show{display:flex}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:30em;width:100%;max-height:90vh;overflow:auto}
+.box h2{font-size:30px;color:var(--gold)}
+.box ol{padding-left:1.3em}
+.box .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.help{align-self:stretch;padding:16px 18px;border-radius:16px;background:#3d1020;border:1px solid #ff9ec0}
+.help h3{font-size:22px;color:#ffc2d6}
+.help ul{margin:8px 0;padding-left:1.2em}
+@media(max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .map{flex-direction:row;gap:12px;padding:10px 16px;justify-content:flex-start}
+ .map .hd{flex:1}
+ .map h1{font-size:26px;text-align:left}
+ .map .sub{font-size:15px;text-align:left}
+ .map svg{width:150px;flex:none;margin:0;max-height:none}
+ .where{text-align:left;font-size:14px}
+ .chat{border-left:0;border-top:1px solid var(--line)}
+ .stone text{display:none}
+}
+@media(max-width:600px){.sum dl{grid-template-columns:minmax(0,1fr);gap:2px}.sum dd{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <section class="map" aria-label="Mapa del recorrido">
+  <div class="hd">
+   <h1>Técnica del dragón</h1>
+   <p class="sub">Si hay dragón, hay un tesoro</p>
+   <p class="where" id="where">Frente a tu dragón</p>
+  </div>
+  <svg id="svg" viewBox="0 0 400 410" role="img" aria-label="Un dragón sobre su tesoro, rodeado por seis lugares">
+   <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffd66b" stop-opacity=".75"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" style="stop-color:var(--d1)"/><stop offset="1" style="stop-color:var(--d2)"/></linearGradient>
+    <linearGradient id="wing" x1="0" y1="1" x2=".6" y2="0"><stop offset="0" style="stop-color:var(--w2)"/><stop offset="1" style="stop-color:var(--w1)"/></linearGradient>
+   </defs>
+   <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,235,220,.2)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+   <circle id="prog" cx="200" cy="200" r="150" fill="none" stroke="#ff7a45" stroke-width="3" stroke-linecap="round" transform="rotate(-90 200 200)" stroke-dasharray="942.5" stroke-dashoffset="942.5"/>
+   <circle id="tglow" cx="205" cy="285" r="110" fill="url(#glow)" opacity=".15"/>
+   <g id="dr">
+    <ellipse cx="205" cy="306" rx="100" ry="12" fill="rgba(0,0,0,.35)"/>
+    <path d="M228,192 C234,142 258,108 302,94 C294,110 294,122 298,134 C286,130 276,136 274,148 C264,144 254,152 252,164 Z" fill="var(--w2)"/>
+    <path d="M262,250 C300,262 314,300 282,312 C252,322 202,318 170,316 C152,315 142,322 130,316 L120,322 L126,308 C142,304 154,306 172,306 C207,306 250,308 270,300 C290,292 286,268 258,262 Z" fill="url(#skin)"/>
+    <path d="M130,316 L104,308 L116,330 Z" fill="var(--d2)"/>
+    <path d="M240,262 C256,272 264,290 258,304 L236,304 C241,293 237,283 228,276 Z" fill="var(--d2)"/>
+    <path d="M150,262 C140,222 168,192 210,190 C252,188 280,214 278,248 C276,280 248,296 212,296 C180,296 158,288 150,262 Z" fill="url(#skin)"/>
+    <path d="M160,262 C164,284 186,292 212,292 C236,292 252,284 258,272 C240,280 220,282 200,280 C182,278 168,272 160,262 Z" fill="var(--belly)" opacity=".85"/>
+    <path d="M160,232 C164,206 186,194 210,192" fill="none" style="stroke:var(--edge)" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+    <path d="M168,262 C160,278 156,292 160,304 L180,304 C177,293 181,281 188,272 Z" fill="url(#skin)"/>
+    <path d="M158,304 l-4,6 M166,304 l-2,7 M174,304 l0,7" style="stroke:var(--belly)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M210,196 C204,142 224,98 270,74 C262,94 262,108 268,120 C254,118 244,126 244,140 C232,138 222,148 224,162 C214,162 208,174 210,196 Z" fill="url(#wing)"/>
+    <path d="M210,196 L270,74 M210,196 L268,120 M210,196 L244,140 M210,196 L224,162" style="stroke:var(--d1)" stroke-width="2" fill="none" opacity=".8"/>
+    <path d="M160,232 C150,200 146,170 150,146 L176,140 C176,166 182,196 196,214 Z" fill="url(#skin)"/>
+    <path d="M178,160 L192,153 L185,169 Z M184,180 L199,175 L191,190 Z M222,190 L230,175 L237,191 Z M246,196 L258,183 L260,202 Z M264,212 L279,204 L274,222 Z" fill="var(--d2)"/>
+    <path d="M160,112 C168,96 180,86 198,82 C186,94 178,106 172,118 Z M150,108 C152,94 160,84 172,78 C163,90 159,100 159,110 Z" fill="var(--belly)"/>
+    <path d="M176,140 C178,124 166,110 148,108 C132,106 112,112 96,120 C90,124 92,132 100,134 C112,136 124,138 132,144 C140,152 156,156 168,152 C174,150 176,146 176,140 Z" fill="url(#skin)"/>
+    <path d="M101,133 C116,139 128,145 140,148" fill="none" style="stroke:var(--d2)" stroke-width="2"/>
+    <path d="M110,115 C126,109 142,107 158,112" fill="none" style="stroke:var(--edge)" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+    <ellipse cx="140" cy="121" rx="5.5" ry="3.6" fill="var(--eye)"/>
+    <circle cx="104" cy="124" r="1.8" fill="var(--d2)"/>
+   </g>
+   <g id="hoard">
+    <ellipse cx="186" cy="312" rx="10" ry="4" fill="#c89632"/><ellipse cx="214" cy="315" rx="10" ry="4" fill="#e0b040"/><ellipse cx="240" cy="311" rx="9" ry="3.5" fill="#c89632"/><ellipse cx="200" cy="309" rx="9" ry="3.5" fill="#f3c552"/>
+   </g>
+   <g id="stones"></g>
+   <g id="trav" transform="translate(200 200)"><circle r="7" fill="#ffd66b"/><circle r="13" fill="none" stroke="#ffd66b" stroke-opacity=".5" stroke-width="2"/></g>
+  </svg>
+ </section>
+ <section class="chat" aria-label="Conversación">
+  <div class="bar"><span id="stage">Apertura</span><button class="ghost" id="pauseBtn" type="button">Pausa</button><button class="ghost" id="resetBtn" type="button">Reiniciar</button></div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="comp" id="comp">
+   <form class="row" id="form">
+    <label for="txt" class="sr" hidden>Tu respuesta</label>
+    <textarea id="txt" rows="1" placeholder="Escribe aquí…" disabled></textarea>
+    <button class="send" id="sendBtn" type="submit" disabled>Enviar</button>
+   </form>
+   <p class="fine">Ejercicio de autoexploración con fines de acompañamiento. No sustituye la atención psicológica profesional.</p>
+  </div>
+ </section>
+</div>
+
+<div class="veil" id="pauseV" role="dialog" aria-modal="true" aria-labelledby="pT">
+ <div class="box">
+  <h2 id="pT">Una pausa</h2>
+  <p>El dragón puede esperar. Vuelve al cuerpo y al lugar donde estás:</p>
+  <ol>
+   <li>Nombra 5 cosas que puedes ver.</li>
+   <li>Toca 4 cosas y siente su textura.</li>
+   <li>Escucha 3 sonidos a tu alrededor.</li>
+   <li>Reconoce 2 olores.</li>
+   <li>Nota 1 sabor en tu boca.</li>
+  </ol>
+  <p>Después, inhala en 4 tiempos y exhala lentamente en 6, tres veces.</p>
+  <p class="fine">Si sientes que no estás a salvo, llama a tu número de emergencias (112 en Europa, 911 en gran parte de América) o busca a alguien de confianza.</p>
+  <div class="acts"><button class="send" id="resume" type="button">Volver al recorrido</button></div>
+ </div>
+</div>
+
+<div class="veil" id="resetV" role="dialog" aria-modal="true" aria-labelledby="rT">
+ <div class="box">
+  <h2 id="rT">¿Empezar de nuevo?</h2>
+  <p>Se borrará este recorrido y podrás trabajar con otro dragón.</p>
+  <div class="acts"><button class="send" id="resetYes" type="button">Sí, empezar de nuevo</button><button class="ghost" id="resetNo" type="button">Cancelar</button></div>
+ </div>
+</div>
+
+<script>
+{
+const AR=[
+ {n:'El Inocente',s:'Inocente',c:'#a9d8ff',e:'la esperanza',ic:'M-7,2 a7,7 0 0 1 14,0 M0,-9 v3 M-9,-5 l2,2 M9,-5 l-2,2 M-10,6 h20',
+  post:'Colócate frente al dragón como el Inocente: con ojos nuevos, como si fuera la primera vez que lo ves. Suaviza los hombros y abre la mirada.'},
+ {n:'El Huérfano',s:'Huérfano',c:'#c2acf0',e:'la herida',ic:'M0,8 C-12,0 -8,-10 0,-4 C8,-10 12,0 0,8 M0,-4 L-2,1 L2,3',
+  post:'Da un paso hacia el siguiente lugar. Aquí está el Huérfano, la parte de ti que conoce la herida y la soledad. Aquí no hace falta ser fuerte.'},
+ {n:'El Guerrero',s:'Guerrero',c:'#ff6a55',e:'la decisión',ic:'M0,-10 L0,6 M-6,3 H6 M0,6 V10 M-2,-6 L0,-10 L2,-6',
+  post:'Cambia de lugar y adopta una postura firme: pies bien apoyados, columna erguida, mirada al frente. Aquí está el Guerrero.'},
+ {n:'El Cuidador',s:'Cuidador',c:'#ffa6c6',e:'el sostén',ic:'M-9,0 C-9,8 9,8 9,0 M-9,0 C-11,-4 -6,-8 -4,-4 M9,0 C11,-4 6,-8 4,-4 M-3,-7 C-3,-11 3,-11 3,-7',
+  post:'Muévete al siguiente lugar. Si te sienta bien, pon una mano en el pecho o en el abdomen. Aquí está el Cuidador, el que protege.'},
+ {n:'El Sabio',s:'Sabio',c:'#73d6c4',e:'el sentido',ic:'M-10,6 L-3,-6 L2,2 L5,-2 L10,6 Z M-3,-6 L-1,-3',
+  post:'Da un paso más y toma distancia, como quien sube a una colina y contempla todo el paisaje. Aquí está el Sabio.'},
+ {n:'El Mago',s:'Mago',c:'#f3c552',e:'la transformación',ic:'M0,-10 L2.5,-2.5 L10,0 L2.5,2.5 L0,10 L-2.5,2.5 L-10,0 L-2.5,-2.5 Z',
+  post:'Último cambio de lugar. Aquí está el Mago, el que integra y transforma. Trae contigo todo lo que recogiste en los lugares anteriores.'}
+];
+const PT=AR.map((a,k)=>{const t=(k*60-90)*Math.PI/180;return[200+150*Math.cos(t),200+150*Math.sin(t)]});
+const GEM=[[170,300],[186,296],[202,299],[218,295],[234,299],[250,296]];
+
+const pick=(arr,k)=>arr[k%arr.length];
+const q=(s,n=90)=>{s=(s||'').trim().replace(/\s+/g,' ');return s.length>n?s.slice(0,n).replace(/\s\S*$/,'')+'…':s};
+const P={
+ gen:['Gracias. Deja que eso repose un momento.','Lo recibo tal como llega.','Te escucho. Quédate un instante con eso.','Bien. Observa cómo se siente en el cuerpo al decirlo.'],
+ val:['Eso que sientes tiene sentido. No vamos a cambiarlo; solo a reconocerlo.','Gracias por mostrar esa parte. Aquí puede estar tal como es.'],
+ war:['Siente cómo es sostener eso con los pies bien plantados. Esa capacidad de actuar es tuya.','Ahí hay firmeza. Nota en qué parte del cuerpo vive.'],
+ care:['Eso que necesitas es legítimo. Mereces ese cuidado.','Date permiso de recibirlo. Respira hacia la mano y deja que el cuerpo se suavice un poco.'],
+ sage:['Deja que resuene. No hace falta entenderlo todo ahora.','Eso es tuyo. Lo dejo tal como lo dices.'],
+ mage:['Siente esa posibilidad como algo que ya empieza.','Nombrarlo ya es parte de la transformación.']
+};
+
+/* guion */
+const N=[];
+const S=(t,o={})=>N.push({k:'say',t,...o});
+const ASK=(key,t,ph,o={})=>{S(t,o);N.push({k:'ask',key,ph,...o})};
+const R=(pool,key)=>N.push({k:'say',t:(A,i)=>pick(P[pool],i)});
+const GIFT=(key)=>N.push({k:'say',t:A=>'«'+q(A[key],70)+'». Guárdalo: es parte de tu tesoro.',fx:'gift'});
+
+N.push({k:'stage',t:'Apertura'});
+S('Hola. Te doy la bienvenida a este espacio. Antes de empezar, te invito a llegar aquí, a este momento.');
+S('Vamos a respirar juntos. Sigue el círculo: inhala cuando crece, sostén, y suelta el aire despacio cuando se hace pequeño.');
+N.push({k:'breath',n:3});
+S('Muy bien. Hay una frase que acompaña esta técnica: si hay dragón, hay un tesoro.');
+ASK('problema','Piensa en un problema que estés viviendo ahora, uno que te haya costado resolver: un miedo, un bloqueo, un síntoma, una situación que se repite. Ese será tu dragón.\n\nCuéntamelo en pocas palabras, sin analizarlo demasiado.','Mi dragón es…');
+S((A)=>'«'+q(A.problema)+'». Gracias por nombrarlo.');
+ASK('forma','Ahora dale forma. Si este problema fuera un dragón, ¿cómo sería? Su tamaño, su color, dónde está, cómo respira, cómo te mira…','Es un dragón…');
+S('¿Qué tan grande se siente hoy este dragón para ti, del 0 al 10?');
+N.push({k:'scale',key:'antes'});
+N.push({k:'stage',t:'El recorrido'});
+S('Gracias. Ahora te explico el recorrido.');
+S('Vas a rodear a tu dragón pasando por seis lugares. En cada uno mirarás desde los ojos de un arquetipo distinto: el Inocente, el Huérfano, el Guerrero, el Cuidador, el Sabio y el Mago.');
+S('El objetivo no es destruir al dragón, sino comprenderlo, escuchar su mensaje y transformar tu relación con él.');
+S('Aquí no hay respuestas correctas ni incorrectas. Lo que surja está bien. Si puedes, acompaña el recorrido con el cuerpo: ponte de pie y da un paso real hacia cada lugar. Si no, basta con imaginarlo. Y si necesitas parar, tienes el botón de pausa arriba.');
+N.push({k:'choice',key:'listo',opts:[['Empezar el recorrido','si']]});
+
+// 1 Inocente
+N.push({k:'pos',n:0});
+ASK('ino1','¿Qué desea profundamente el Inocente en esta situación?','El Inocente desea…');R('gen');
+ASK('ino2','¿Qué esperanza aún existe?','Todavía existe…');R('gen');
+ASK('g0','Toma nota de lo que aparece en ti: una sensación, una palabra o una imagen. ¿Qué te llevas de este lugar?','Una sensación, una palabra, una imagen…');GIFT('g0');
+// 2 Huérfano
+N.push({k:'pos',n:1});
+ASK('hue1','¿Qué herida se activa frente a este dragón?','Se activa…');R('val');
+ASK('hue2','¿Dónde te has sentido en soledad o sin apoyo?','Me he sentido…');R('val');
+ASK('g1','Si esta herida pudiera pedirte algo, en una palabra o una frase corta, ¿qué te pediría?','Me pediría…');GIFT('g1');
+// 3 Guerrero
+N.push({k:'pos',n:2});
+ASK('gue1','¿Qué decisión necesita tomarse?','La decisión es…');R('war');
+ASK('gue2','¿Qué límite es necesario establecer?','El límite es…');R('war');
+ASK('g2','¿Qué fuerza o capacidad reconoces en ti desde este lugar?','Reconozco…');GIFT('g2');
+// 4 Cuidador
+N.push({k:'pos',n:3});
+ASK('cui1','¿Cómo puedes cuidarte mientras enfrentas este dragón?','Puedo cuidarme…');R('care');
+ASK('cui2','¿Qué necesitas para sostenerte emocionalmente?','Necesito…');R('care');
+ASK('g3','¿Qué gesto de cuidado vas a regalarte en los próximos días?','Me voy a regalar…');GIFT('g3');
+// 5 Sabio
+N.push({k:'pos',n:4});
+ASK('sab1','Desde esta mirada amplia: ¿qué sentido tiene este dragón en tu historia?','Este dragón…');R('sage');
+ASK('sab2','¿Qué aprendizaje trae?','Me enseña…');R('sage');
+ASK('g4','Si el Sabio te dejara una frase, ¿cuál sería?','El Sabio me dice…');GIFT('g4');
+// 6 Mago
+N.push({k:'pos',n:5});
+S(A=>'Mira lo que traes en las manos:\n· Del Inocente, «'+q(A.g0,50)+'».\n· Del Huérfano, «'+q(A.g1,50)+'».\n· Del Guerrero, «'+q(A.g2,50)+'».\n· Del Cuidador, «'+q(A.g3,50)+'».\n· Del Sabio, «'+q(A.g4,50)+'».');
+ASK('mag1','Con todo esto, ¿qué transformación es posible ahora?','Ahora es posible…');R('mage');
+ASK('mag2','¿Quién estás empezando a ser después de este encuentro?','Estoy empezando a ser…');
+N.push({k:'say',t:A=>'«'+q(A.mag2,80)+'». Que así sea.',fx:'gift5'});
+// Cierre
+N.push({k:'stage',t:'Cierre'});
+N.push({k:'pos',n:6});
+S(A=>'Ahora vuelve al lugar donde empezaste y observa de nuevo a tu dragón. Al inicio lo describiste así: «'+q(A.forma,110)+'».');
+ASK('cambio','¿Cómo ha cambiado tu percepción del dragón ahora?','Ahora lo veo…');R('gen');
+S('¿Qué tan grande se siente ahora, del 0 al 10?');
+N.push({k:'scale',key:'despues'});
+S(A=>{const a=+A.antes,d=+A.despues;
+ if(d<a)return 'Pasó de '+a+' a '+d+'. Tu dragón sigue aquí, pero ya no ocupa el mismo lugar.';
+ if(d===a)return 'Sigue en '+d+'. Y aun así, ahora lo conoces desde seis lugares distintos. Eso también es un cambio.';
+ return 'Hoy se siente más presente: '+d+'. Eso también es información valiosa. Si el malestar es intenso, está bien detenerte aquí y pedir acompañamiento profesional.'});
+S('Te propongo un gesto simbólico interno para despedirte de este encuentro. ¿Cuál te nace?');
+N.push({k:'choice',key:'gesto',opts:[['Agradecerle al dragón','agradecer'],['Inclinar la cabeza','inclinar'],['Soltar una carga','soltar'],['Otro gesto','otro']]});
+ASK('gestoOtro','¿Qué gesto te nace?','Mi gesto es…',{when:A=>A.gesto==='otro'});
+S(A=>({agradecer:'Mira a tu dragón y, en silencio, dale las gracias por lo que vino a mostrarte.',
+ inclinar:'Inclina suavemente la cabeza ante tu dragón, como se saluda a un maestro que llegó con forma extraña.',
+ soltar:'Imagina que dejas en el suelo, frente al dragón, la carga que ya no necesitas llevar. Siente el cuerpo un poco más liviano.',
+ otro:'Hazlo ahora, despacio, dentro de ti: «'+q(A.gestoOtro,80)+'».'})[A.gesto]);
+S('Y ahora, una última respiración consciente.');
+N.push({k:'breath',n:1});
+ASK('frase','Para cerrar, escribe tu frase de integración: algo breve que quieras llevarte de este recorrido.','Por ejemplo: «Mi dragón custodia mi tesoro»');
+S(A=>'«'+q(A.frase,140)+'».\n\nGracias por atravesar este recorrido con tanta honestidad. Tu dragón ya no es solo un problema: también es el guardián de algo valioso.',{fx:'gold'});
+N.push({k:'sum'});
+
+/* estado */
+const KEY='tecnica-dragon-v1';
+let st={i:0,A:{},log:[],stopped:false};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.log))st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>st);
+
+const $=id=>document.getElementById(id);
+const log=$('log'),txt=$('txt'),sendBtn=$('sendBtn'),form=$('form');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,250):ms));
+const down=()=>{log.scrollTop=log.scrollHeight};
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+
+/* mapa */
+$('stones').innerHTML=AR.map((a,k)=>{const[x,y]=PT[k];const ly=k===0?y-32:y+42;
+ return '<g class="stone" id="s'+k+'" style="--c:'+a.c+'"><circle cx="'+x+'" cy="'+y+'" r="22"/><path class="ic" transform="translate('+x+' '+y+')" d="'+a.ic+'"/><text x="'+x+'" y="'+ly+'">'+a.s+'</text></g>'}).join('');
+document.querySelector('#hoard').insertAdjacentHTML('beforeend',GEM.map(([x,y],k)=>'<path class="gem" id="gm'+k+'" style="--gc:'+AR[k].c+'" d="M'+x+','+(y-8)+' l6,8 l-6,8 l-6,-8 Z"/>').join(''));
+const circ=2*Math.PI*150;
+function paint(){
+ const m=st.map||{pos:-1,size:5,gifts:0,gold:false};
+ AR.forEach((a,k)=>{const s=$('s'+k);s.classList.toggle('on',m.pos===k);s.classList.toggle('done',m.pos>k)});
+ const steps=m.pos<0?0:Math.min(m.pos,6);
+ $('prog').style.strokeDashoffset=circ*(1-steps/6);
+ const p=m.pos>=0&&m.pos<6?PT[m.pos]:[200,200];
+ $('trav').setAttribute('transform','translate('+p[0]+' '+p[1]+')');
+ $('trav').style.opacity=m.pos>=0&&m.pos<6?1:0;
+ $('dr').style.transform='scale('+(0.78+0.03*m.size)+')';
+ for(let k=0;k<6;k++)$('gm'+k).classList.toggle('lit',k<m.gifts);
+ $('tglow').setAttribute('opacity',(0.15+m.gifts*0.12+(m.gold?0.2:0)).toFixed(2));
+ $('svg').classList.toggle('gold',!!m.gold);
+ $('where').innerHTML='';
+ if(m.pos>=0&&m.pos<6){const b=el('b',null,AR[m.pos].n);$('where').append(b,' · '+AR[m.pos].e)}
+ else $('where').textContent=m.pos===6?'De vuelta frente a tu dragón':'Frente a tu dragón';
+}
+const setMap=o=>{st.map={...(st.map||{pos:-1,size:5,gifts:0,gold:false}),...o};paint()};
+
+/* render de mensajes */
+function draw(m){
+ let e;
+ if(m.r==='g'||m.r==='u'||m.r==='note')e=el('div','msg '+m.r,m.t);
+ else if(m.r==='card'){const a=AR[m.n];e=el('div','card');e.style.setProperty('--c',a.c);
+  e.append(el('h2',null,a.n),el('small',null,'Lugar '+(m.n+1)+' de 6 · '+a.e),el('p',null,a.post))}
+ else if(m.r==='help')e=helpBox();
+ else if(m.r==='sum')e=summary();
+ log.append(e);down();return e;
+}
+const push=m=>{st.log.push(m);save();return draw(m)};
+
+function helpBox(){
+ const e=el('div','help');
+ e.append(el('h3',null,'Detengamos aquí el recorrido'),
+  el('p',null,'Gracias por decírmelo. Lo que escribiste merece más cuidado del que puede darte este ejercicio, y no tienes que atravesarlo en soledad.'));
+ const ul=el('ul');
+ ['Si estás en peligro ahora, llama a tu número de emergencias: 112 en Europa, 911 en gran parte de América.',
+  'En España: 024, línea de atención a la conducta suicida (gratuita, 24 horas).',
+  'En México: Línea de la Vida, 800 911 2000.',
+  'Busca hoy a una persona de confianza o a tu psicólogo o psicóloga y cuéntale cómo estás.'].forEach(t=>ul.append(el('li',null,t)));
+ e.append(ul,el('p',null,'Si te ayuda, quédate un momento con la respiración: inhala en 4, exhala en 6.'));
+ return e;
+}
+
+function summary(){
+ const A=st.A,e=el('div','sum');
+ e.append(el('h2',null,'Tu tesoro'),el('p',null,'Lo que encontraste al rodear a tu dragón.'));
+ const dl=el('dl');
+ const row=(k,v,c)=>{if(!v)return;const dd=el('dd');if(c){dd.style.setProperty('--c',c)}dd.textContent=v;dl.append(el('dt',null,k),dd)};
+ row('Tu dragón',A.problema);row('Su forma',A.forma);
+ if(A.antes!=null){const dd=el('dd','big',A.antes+' → '+(A.despues??'…'));dl.append(el('dt',null,'Tamaño, de 0 a 10'),dd)}
+ const per=[['ino1','ino2','g0'],['hue1','hue2','g1'],['gue1','gue2','g2'],['cui1','cui2','g3'],['sab1','sab2','g4'],['mag1','mag2']];
+ per.forEach((ks,k)=>{const dd=el('dd');dd.style.setProperty('--c',AR[k].c);
+  const b=el('b',null,ks[2]?'«'+A[ks[2]]+'»':'«'+(A[ks[1]]||'')+'»');dd.append(b);
+  ks.slice(0,2).forEach(x=>{if(A[x]&&!(k===5&&x==='mag2'))dd.append('\n'+A[x])});
+  dl.append(el('dt',null,AR[k].n),dd)});
+ row('Nueva mirada',A.cambio);
+ row('Frase de integración',A.frase);
+ e.append(dl);
+ const acts=el('div','acts');
+ const cp=el('button','send','Copiar resumen');cp.type='button';
+ cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plain());cp.textContent='Copiado'}catch(err){cp.textContent='No se pudo copiar';}setTimeout(()=>cp.textContent='Copiar resumen',2200)});
+ const nw=el('button','ghost','Trabajar con otro dragón');nw.type='button';nw.addEventListener('click',()=>$('resetV').classList.add('show'));
+ acts.append(cp,nw);e.append(acts);
+ return e;
+}
+function plain(){
+ const A=st.A,L=['TÉCNICA DEL DRAGÓN — Tu tesoro','','Tu dragón: '+(A.problema||''),'Su forma: '+(A.forma||''),'Tamaño (0–10): '+A.antes+' → '+A.despues,''];
+ const per=[['ino1','ino2','g0'],['hue1','hue2','g1'],['gue1','gue2','g2'],['cui1','cui2','g3'],['sab1','sab2','g4'],['mag1','mag2']];
+ per.forEach((ks,k)=>{L.push(AR[k].n.toUpperCase());ks.forEach(x=>{if(A[x])L.push('· '+A[x])});L.push('')});
+ L.push('Nueva mirada: '+(A.cambio||''),'Gesto: '+(A.gesto==='otro'?A.gestoOtro:A.gesto),'Frase de integración: '+(A.frase||''));
+ return L.join('\n');
+}
+
+/* seguridad */
+const RISK=/(suicid|matarme|quitarme la vida|no quiero vivir|no quiero seguir|ganas de morir|quiero morir|me quiero morir|acabar con todo|acabar con mi vida|hacerme dano|lastimarme|autolesi|cortarme|mejor muert|no vale la pena vivir|desaparecer para siempre|quitarme de en medio)/;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+
+/* composer */
+const comp=$('comp');
+let extra=null;
+function clearExtra(){if(extra){extra.remove();extra=null}}
+function lock(){txt.disabled=true;sendBtn.disabled=true;txt.placeholder='…';clearExtra();form.hidden=false}
+
+function askText(n){
+ form.hidden=false;txt.disabled=false;sendBtn.disabled=false;txt.placeholder=n.ph||'Escribe aquí…';
+ try{txt.focus({preventScroll:true})}catch(e){}
+}
+function askChoice(n){
+ form.hidden=true;extra=el('div','opts');
+ n.opts.forEach(([l,v])=>{const b=el('button','opt',l);b.type='button';b.addEventListener('click',()=>{answer(n,v,l)});extra.append(b)});
+ comp.prepend(extra);extra.querySelector('button').focus({preventScroll:true});
+}
+function askScale(n){
+ form.hidden=true;extra=el('div','scale');
+ const v=st.A.antes!=null&&n.key==='despues'?st.A.antes:5;
+ const lab=el('label');lab.htmlFor='rng';lab.append(el('span',null,'Pequeño'),el('span',null,'Enorme'));
+ const r=el('input');r.type='range';r.min=0;r.max=10;r.step=1;r.value=v;r.id='rng';r.setAttribute('aria-label','Tamaño del dragón de 0 a 10');
+ const out=el('output',null,String(v));
+ r.addEventListener('input',()=>{out.textContent=r.value;setMap({size:+r.value})});
+ const row=el('div','row');row.style.alignItems='center';
+ const b=el('button','send','Así se siente');b.type='button';b.addEventListener('click',()=>answer(n,+r.value,r.value+' de 10'));
+ row.append(out,b);row.style.justifyContent='space-between';
+ extra.append(lab,r,row);comp.prepend(extra);
+ setMap({size:v});
+}
+
+function answer(n,v,shown){
+ if(busy)return;
+ st.A[n.key]=v;lock();
+ push({r:'u',t:shown??String(v)});
+ if(n.k==='scale')setMap({size:+v});
+ if(typeof v==='string'&&RISK.test(norm(v))){st.stopped=true;push({r:'help'});save();safety();return}
+ st.i++;save();run();
+}
+form.addEventListener('submit',ev=>{ev.preventDefault();const v=txt.value.trim();if(!v||txt.disabled)return;txt.value='';fit();answer(N[st.i],v)});
+txt.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();form.requestSubmit()}});
+const fit=()=>{txt.style.height='auto';txt.style.height=Math.min(txt.scrollHeight,160)+'px'};
+txt.addEventListener('input',fit);
+
+function safety(){
+ lock();form.hidden=true;extra=el('div','opts');
+ const a=el('button','opt','Estoy a salvo, quiero continuar');a.type='button';
+ a.addEventListener('click',()=>{st.stopped=false;push({r:'u',t:'Estoy a salvo, quiero continuar.'});push({r:'g',t:'Gracias por decírmelo. Vamos despacio; puedes parar cuando lo necesites.'});st.i++;save();clearExtra();run()});
+ const b=el('button','opt','Terminar aquí');b.type='button';
+ b.addEventListener('click',()=>{clearExtra();push({r:'g',t:'Está bien. Cerramos aquí con cuidado. Lo que trabajaste hoy queda contigo, y pedir ayuda también es un acto de valentía.'});st.i=N.length;st.ended=true;save()});
+ extra.append(a,b);comp.prepend(extra);
+}
+
+/* respiración */
+async function breathe(n){
+ const w=el('div','breath');const orb=el('div','orb');const p=el('p',null,'Inhala…');const skip=el('button','ghost','Continuar');skip.type='button';
+ w.append(orb,p,skip);log.append(w);down();
+ let stop=false;skip.addEventListener('click',()=>{stop=true});
+ const wait=async ms=>{const t=Date.now();while(Date.now()-t<ms&&!stop)await new Promise(r=>setTimeout(r,100))};
+ for(let c=0;c<n.n&&!stop;c++){
+  p.textContent='Inhala…';orb.style.transitionDuration='4s';orb.style.transform='scale(1)';await wait(4000);
+  if(stop)break;p.textContent='Sostén…';await wait(2000);
+  if(stop)break;p.textContent='Exhala despacio…';orb.style.transitionDuration='6s';orb.style.transform='scale(.55)';await wait(6000);
+ }
+ w.remove();push({r:'note',t:n.n>1?'Respiraste '+n.n+' veces':'Respiración consciente'});
+}
+
+/* motor */
+let busy=false;
+async function run(){
+ if(busy)return;busy=true;
+ while(st.i<N.length&&!st.stopped){
+  const n=N[st.i];
+  if(n.when&&!n.when(st.A)){st.i++;continue}
+  if(n.k==='say'){
+   const t=typeof n.t==='function'?n.t(st.A,st.i):n.t;
+   const ty=el('div','msg g');const d=el('span','typing');d.append(el('i'),el('i'),el('i'));ty.append(d);log.append(ty);down();
+   await sleep(Math.min(2200,700+t.length*14));ty.remove();
+   if(n.fx==='gift')setMap({gifts:(st.map?.gifts||0)+1});
+   if(n.fx==='gift5')setMap({gifts:6});
+   if(n.fx==='gold')setMap({gold:true});
+   push({r:'g',t});await sleep(350);
+  }else if(n.k==='stage'){$('stage').textContent=n.t;st.stage=n.t}
+  else if(n.k==='pos'){setMap({pos:n.n});if(n.n<6){push({r:'card',n:n.n});$('stage').textContent=AR[n.n].n;st.stage=AR[n.n].n;await sleep(1200)}}
+  else if(n.k==='breath'){await breathe(n)}
+  else if(n.k==='sum'){push({r:'sum'})}
+  else{busy=false;save();
+   if(n.k==='ask')askText(n);else if(n.k==='choice')askChoice(n);else if(n.k==='scale')askScale(n);
+   return}
+  st.i++;save();
+ }
+ busy=false;lock();form.hidden=st.i>=N.length;
+}
+
+function start(){
+ log.innerHTML='';st.log.forEach(draw);paint();
+ if(st.stage)$('stage').textContent=st.stage;
+ if(st.stopped)safety();
+ else if(st.ended||st.i>=N.length){lock();form.hidden=true}
+ else run();
+}
+
+$('pauseBtn').addEventListener('click',()=>{$('pauseV').classList.add('show');$('resume').focus()});
+$('resume').addEventListener('click',()=>$('pauseV').classList.remove('show'));
+$('resetBtn').addEventListener('click',()=>{$('resetV').classList.add('show');$('resetNo').focus()});
+$('resetNo').addEventListener('click',()=>$('resetV').classList.remove('show'));
+$('resetYes').addEventListener('click',()=>{if(busy)return;$('resetV').classList.remove('show');clearExtra();st={i:0,A:{},log:[],stopped:false};save();$('stage').textContent='Apertura';start()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.veil.show').forEach(v=>v.classList.remove('show'))});
+
+if(window.claude?.hot?.ready)window.claude.hot.ready(d=>{if(d&&Array.isArray(d.log))st=d;start()});else start();
+}
+</script>
+</body>
+</html>
