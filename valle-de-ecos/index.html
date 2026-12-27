@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Valle de Ecos</title>
+<meta name="claude:search" content="Valle de Ecos es un juego 3D de aventura y criaturas en español, con encuentros por turnos. Se recorre un valle al atardecer con Nima, una compañera peluda con ánimo propio, y se aprende a leer el miedo, la tristeza, el enojo y la vergüenza de cuatro ecos antes de encontrarse con la Sombra.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Marcellus&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff6e8;--dim:#dccfc0;--sun:#ffc26b;--teal:#7fe0cb;--deep:#1d1a2be0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;overflow:hidden;background:#3a3040;color:var(--ink);font:500 17px/1.45 'Alegreya Sans',system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+.main{background:var(--sun);color:#2b1a0c;font-weight:700;font-size:19px;padding:12px 28px;border-radius:6px}.main:hover{background:#ffd595}
+.plain{background:#fff2;padding:10px 20px;border-radius:6px}.plain:hover{background:#fff3}
+#title{position:fixed;inset:0;display:flex;align-items:center;padding:clamp(20px,7vw,110px);background:linear-gradient(90deg,#1b1526e8,#1b152699 42%,#1b152600 72%);transition:opacity .9s;z-index:5}#title.off{opacity:0;pointer-events:none}
+#title>div{max-width:430px}#title h1{font-size:clamp(46px,8vw,84px);text-wrap:balance}#title p{font-size:19px;margin:18px 0 26px;color:#f4e8da}#title small{display:block;margin-top:24px;font-size:15px;color:var(--dim)}
+#load{color:var(--sun);font-size:18px}
+#hud,#use,#joy,#jump,#pause{opacity:0;pointer-events:none;transition:opacity .4s}.play #hud,.play #pause{opacity:1}.play #pause{pointer-events:auto}
+.fight #hud,.fight #pause,.fight #joy,.fight #jump{opacity:0!important;pointer-events:none!important}
+#hud{position:fixed;left:20px;top:18px;text-shadow:0 1px 5px #000b;max-width:min(340px,70vw)}#goal{font-size:19px;font-weight:700;line-height:1.25}
+#comp{display:flex;align-items:center;gap:8px;margin-top:6px}#arrow{width:22px;height:22px;filter:drop-shadow(0 1px 3px #000a)}
+#pips{display:flex;gap:9px;margin-top:10px}#pips i{width:14px;height:14px;border-radius:50%;border:2px solid #fffb;box-shadow:0 1px 4px #0008}#pips i.on{background:var(--k);border-color:#fff;box-shadow:0 0 12px var(--k)}
+.pet{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px}.bar{height:8px;border-radius:4px;background:#0007;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--teal);transition:width .6s}.pet .bar{max-width:110px}
+#pause{position:fixed;right:16px;top:16px;background:var(--deep);padding:8px 18px;border-radius:6px}
+#use{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);background:var(--deep);padding:10px 22px;border-radius:6px;white-space:nowrap}.play:not(.fight) #use.on{opacity:1;pointer-events:auto}body:not(.touch) #use::before{content:'E';display:inline-block;background:var(--sun);color:#2b1a0c;font-weight:700;border-radius:4px;padding:0 9px;margin-right:10px}
+#joy{position:fixed;left:22px;bottom:26px;width:118px;height:118px;border-radius:50%;background:#1d1a2b66;border:2px solid #fff5;touch-action:none}#joy i{position:absolute;inset:34px;border-radius:50%;background:#fffa}#jump{position:fixed;right:22px;bottom:40px;width:76px;height:76px;border-radius:50%;background:#1d1a2b99}.touch.play #joy,.touch.play #jump{opacity:1;pointer-events:auto}.touch #use{bottom:170px}
+#say{position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);width:min(700px,calc(100% - 32px));text-align:left;background:var(--deep);padding:18px 24px 14px;border-radius:8px;z-index:3}#who{display:block;font:400 24px Marcellus,serif;color:var(--sun)}#txt{display:block;font-size:20px;line-height:1.4;margin:4px 0 6px;min-height:2.8em}#say em{font-style:normal;font-size:15px;color:var(--dim)}
+#toast{position:fixed;left:50%;top:15vh;transform:translate(-50%,-10px);opacity:0;transition:.5s;background:var(--deep);padding:10px 22px;border-radius:6px;pointer-events:none;width:max-content;max-width:calc(100% - 32px);text-align:center;z-index:2}#toast.on{opacity:1;transform:translate(-50%,0)}
+#fight{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:20px clamp(14px,4vw,44px)}
+.top{align-self:flex-end;width:min(330px,100%);background:var(--deep);border-radius:8px;padding:12px 18px 14px}.top h2{font-size:38px}.top .row{margin-top:8px}.row{display:flex;align-items:center;gap:10px;font-size:15px}#bond{background:var(--sun)}
+.bot{background:var(--deep);border-radius:8px;padding:16px 20px;width:min(980px,100%);margin:0 auto;pointer-events:auto}#cue{font-size:21px;line-height:1.3;margin:0}#fx{color:var(--sun);margin:3px 0 10px;min-height:1.45em}
+#acts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:12px}#acts button{position:relative;background:#fff1;text-align:left;padding:10px 12px;border-radius:6px;transition:background .2s,opacity .3s}#acts button:hover:enabled{background:var(--sun);color:#2b1a0c}#acts button:disabled{opacity:.42;cursor:default}#acts button:last-child:enabled{background:#2f7f72}#acts b,#acts span{display:block;line-height:1.2}#acts b{font-size:17px}#acts span{font-size:14px;margin-top:3px}#acts i{position:absolute;right:9px;top:8px;font-style:normal;font-size:13px;opacity:.7}.touch #acts i{display:none}
+.sheet{position:fixed;inset:0;display:grid;place-items:center;background:#1b1526b0;padding:20px;z-index:6}.sheet>div{max-width:460px;width:100%;display:grid;gap:12px}.sheet h2{font-size:42px}.sheet p{margin:0 0 6px}
+@media(max-width:760px){#title{align-items:flex-end;background:linear-gradient(0deg,#1b1526f2,#1b1526a8 48%,#1b152600 80%)}#acts{grid-template-columns:repeat(2,minmax(0,1fr))}#acts button:last-child{grid-column:1/-1}#acts span{display:none}#cue{font-size:18px}.bot{padding:12px 14px}.top h2{font-size:30px}#txt{font-size:18px}}
+@media(max-height:520px){#title{align-items:center}#title h1{font-size:40px}#title p{margin:8px 0 12px;font-size:16px}#title small{margin-top:10px}#acts{grid-template-columns:repeat(5,minmax(0,1fr))}#acts span{display:none}#acts button:last-child{grid-column:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" aria-label="Escena 3D del valle"></canvas>
+<div id="hud"><div id="goal"></div><div id="comp"><svg id="arrow" viewBox="0 0 24 24"><path d="M12 2l7 19-7-5-7 5z" fill="#ffc26b"/></svg><span id="dist"></span></div><div id="pips"></div><div class="pet"><span>Ánimo de Nima</span><div class="bar"><i id="mood"></i></div></div></div>
+<button id="pause">Pausa</button><button id="use"></button><div id="joy"><i></i></div><button id="jump">Saltar</button>
+<div id="toast" role="status"></div>
+<button id="say" hidden><span id="who"></span><span id="txt" aria-live="polite"></span><em>Continuar</em></button>
+<div id="fight" hidden><div class="top"><h2 id="eName"></h2><div id="eFeel"></div><div class="row"><span>Vínculo</span><div class="bar"><i id="bond"></i></div><span id="bondN"></span></div><div class="row"><span>Tu calma</span><div class="bar"><i id="calm"></i></div><span id="calmN"></span></div></div>
+<div class="bot"><p id="cue" aria-live="polite"></p><p id="fx" aria-live="polite"></p><div id="acts"></div></div></div>
+<div id="menu" class="sheet" hidden><div><h2>Pausa</h2><p>Mover: WASD o flechas. Cámara: arrastra. Correr: Mayús. Saltar: espacio. Hablar y acariciar: E. La partida se guarda sola en este navegador.</p><button id="back" class="main">Seguir</button><button id="snd" class="plain">Silenciar</button><button id="reset" class="plain">Empezar de nuevo</button></div></div>
+<div id="end" class="sheet" hidden><div><h2>Ya no caminas a solas</h2><p>Recorriste el valle sin vencer a nadie. Los cuatro ecos, la Sombra y Nima conocen ahora el camino a casa. Tú también.</p><button id="stay" class="main">Quedarme un rato en el valle</button></div></div>
+<div id="title"><div><h1>Valle de Ecos</h1><p>Cuatro criaturas guardan lo que nadie quiso sentir. No hay que vencerlas. Hay que aprender a leerlas.</p><div id="load" role="status">Creciendo la hierba…</div><button id="go" class="main" hidden></button><small>WASD para caminar, arrastra para mirar. Mejor con sonido.</small></div></div>
+<script type="module">
+const fail=m=>{const l=document.getElementById('load');l.hidden=false;l.textContent=m};
+const start=d=>setTimeout(async()=>{try{(await import('./js/game.js')).boot(d)}catch(e){console.error(e);fail('No se pudo iniciar el 3D. Prueba con un navegador actualizado y la aceleración gráfica activada.')}},60);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script></body></html>
